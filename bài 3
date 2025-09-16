@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng Điểm Sinh Viên</title>
+    <style>
+        table {
+            border-collapse: collapse; /* Gom viền các ô */
+            width: 80%; /* Độ rộng của bảng */
+            margin: 20px auto; /* Căn giữa bảng */
+            font-family: Arial, sans-serif; /* Font chữ */
+        }
+        th, td {
+            border: 1px solid black; /* Viền cho ô */
+            padding: 10px; /* Khoảng đệm bên trong ô */
+            text-align: center; /* Căn giữa nội dung */
+        }
+        th {
+            background-color: #f2f2f2; /* Màu nền cho tiêu đề */
+        }
+        /* Các ô đặc biệt */
+        th[rowspan="2"] {
+            vertical-align: middle; /* Căn giữa dọc cho ô Student */
+        }
+        /* Căn chỉnh cho các cột điểm */
+        td:nth-child(3), td:nth-child(4), td:nth-child(5), /* Exam Q1, Q2, Q3 */
+        td:nth-child(7), td:nth-child(😎, td:nth-child(9), /* 2nd Exam Q1, Q2, Q3 */
+        td:nth-child(10), td:nth-child(12), td:nth-child(13) /* Exam Grade, 2nd Exam Grade, Final Grade R */
+         {
+            /* Có thể thêm định dạng riêng nếu cần */
+        }
+        td:nth-child(11) { /* Final Grade NR */
+            /* Có thể thêm định dạng riêng nếu cần */
+        }
+    </style>
+</head>
+<body>
+
+<table>
+    <thead>
+        <tr>
+            <th rowspan="2">Student</th>
+            <th colspan="4">Exam</th>
+            <th colspan="4">2nd Exam</th>
+            <th colspan="2">Final Grade</th>
+        </tr>
+        <tr>
+            <th>Code</th>
+            <th>Name</th>
+            <th>Q1</th>
+            <th>Q2</th>
+            <th>Q3</th>
+            <th>Grade</th>
+            <th>Q1</th>
+            <th>Q2</th>
+            <th>Q3</th>
+            <th>Grade</th>
+            <th>NR</th>
+            <th>R</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>80549061</td>
+            <td>John</td>
+            <td>8</td>
+            <td>7</td>
+            <td>5</td>
+            <td>17.6</td>
+            <td>6</td>
+            <td>7</td>
+            <td>8</td>
+            <td>16.5</td>
+            <td>17.6</td>
+            <td>18</td>
+        </tr>
+        <tr>
+            <td>80549062</td>
+            <td>Mary</td>
+            <td>70%</td>
+            <td>100%</td>
+            <td>100%</td>
+            <td>17.6</td>
+            <td>100%</td>
+            <td>100%</td>
+            <td>50%</td>
+            <td>16.5</td>
+            <td>16.5</td>
+            <td>17</td>
+        </tr>
+        <tr>
+            <td>80549063</td>
+            <td>Claire</td>
+            <td>10%</td>
+            <td>50%</td>
+            <td>50%</td>
+            <td>6.8</td>
+            <td>50%</td>
+            <td>50%</td>
+            <td>50%</td>
+            <td>10.0</td>
+            <td>10.0</td>
+            <td>10</td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
