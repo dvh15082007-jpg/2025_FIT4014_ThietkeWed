@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dự Báo Thời Tiết Nông Nghiệp - Tam Hưng, Hà Nội</title>
+  <meta name="description" content="Dự báo thời tiết chính xác cho nông dân trồng nhãn, vải, thanh long, xoài, cam tại Tam Hưng, Thanh Oai, Hà Nội."/>
+
+  <!-- Tailwind CSS CDN (v3.4+) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: { primary: '#15803d', secondary: '#22c55e' }
+        }
+      }
+    }
+  </script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="bg-gradient-to-br from-green-50 to-blue-50 text-gray-800">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-primary to-green-700 text-white shadow-xl">
+    <div class="container mx-auto px-4 py-6">
+      <div class="flex flex-col md:flex-row items-center justify-between">
+        <div class="text-center md:text-left">
+          <h1 class="text-2xl md:text-4xl font-bold flex items-center gap-3">
+            <i class="fas fa-cloud-sun"></i> AgriWeather Tam Hưng
+          </h1>
+          <p class="mt-2 text-green-100">Thanh Oai • Hà Nội • Cập nhật: 23/11/2025</p>
+        </div>
+        <div class="mt-4 md:mt-0 text-center">
+          <p class="text-4xl font-bold">20°C</p>
+          <p class="text-lg">Mưa rào • Độ ẩm 95%</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="sticky top-0 bg-white shadow-md z-10">
+    <div class="container mx-auto px-4 py-4">
+      <div class="flex flex-wrap justify-center gap-6 text-lg font-medium">
+        <a href="#home" class="hover:text-primary transition"><i class="fas fa-home"></i> Trang Chủ</a>
+        <a href="#forecast" class="hover:text-primary transition"><i class="fas fa-calendar"></i> Dự Báo</a>
+        <a href="#crops" class="hover:text-primary transition"><i class="fas fa-seedling"></i> Cây Trồng</a>
+        <a href="#history" class="hover:text-primary transition"><i class="fas fa-chart-line"></i> Lịch Sử</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container mx-auto px-4 py-8 max-w-7xl">
+
+    <!-- Trang Chủ -->
+    <section id="home" class="mb-12">
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div class="bg-white rounded-2xl shadow-lg p-8">
+          <h2 class="text-3xl font-bold text-primary mb-4">Dự Báo Thời Gian Thực</h2>
+          <div class="space-y-4 text-lg">
+            <p><i class="fas fa-map-marker-alt text-red-500"></i> <strong>Tam Hưng, Thanh Oai, Hà Nội</strong></p>
+            <p><i class="fas fa-thermometer-half text-orange-500"></i> Nhiệt độ: <strong>20°C</strong> (Cao 23°C • Thấp 18°C)</p>
+            <p><i class="fas fa-cloud-rain text-blue-500"></i> Mưa rào • Lượng mưa: 25mm</p>
+            <p><i class="fas fa-wind"></i> Gió Đông Bắc 15-25 km/h</p>
+          </div>
+
+          <div class="mt-6 p-4 bg-red-100 border-l-4 border-red-600 rounded">
+            <p class="font-bold text-red-800"><i class="fas fa-exclamation-triangle"></i> CẢNH BÁO:</p>
+            <p class="text-red-700">Nguy cơ ngập úng cao cho thanh long, nhãn, vải. Hạn chế ra vườn trong 24h tới.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d59520.123456789!2d105.70!3d20.85!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135a3f9b2f7e8d9%3A0x5f9a7b8d9e1c2f3a!2sTam%20H%C6%B0ng%2C%20Thanh%20Oai%2C%20H%C3%A0%20N%E1%BB%99i!5e0!3m2!1svi!2s!4v1732300000000" 
+            width="100%" height="380" style="border:0;" allowfullscreen="" loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dự Báo 7 Ngày -->
+    <section id="forecast" class="mb-12">
+      <h2 class="text-3xl font-bold text-primary mb-6 text-center">Dự Báo 7 Ngày Tới</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
+        <!-- Ngày 1 -->
+        <div class="bg-white rounded-xl shadow-md p-4 text-center hover:shadow-xl transition">
+          <p class="font-bold text-lg">Hôm nay</p>
+          <p class="text-gray-500">23/11</p>
+          <i class="fas fa-cloud-showers-heavy text-5xl text-gray-600 my-3"></i>
+          <p class="text-2xl font-bold">23°</p>
+          <p class="text-gray-600">18°</p>
+          <p class="text-sm text-red-600 mt-2">Mưa lớn</p>
+        </div>
+        <!-- Lặp lại 6 ngày nữa (dữ liệu mẫu) -->
+        <div class="bg-white rounded-xl shadow-md p-4 text-center hover:shadow-xl transition">
+          <p class="font-bold">T2</p><p class="text-gray-500">24/11</p>
+          <i class="fas fa-cloud-rain text-5xl text-gray-500"></i>
+          <p class="text-2xl font-bold">22°</p><p>16°</p>
+          <p class="text-sm">Mưa rào</p>
+        </div>
+        <!-- ... thêm 5 thẻ tương tự nếu muốn -->
+      </div>
+    </section>
+
+    <!-- Cây trồng chính -->
+    <section id="crops" class="mb-12">
+      <h2 class="text-3xl font-bold text-primary mb-8 text-center">Cây Trồng Chính Tại Tam Hưng</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-gradient-to-br from-yellow-100 to-orange-100 rounded-2xl p-6 shadow-lg">
+          <img src="https://images.unsplash.com/photo-1596591607-367b3c3a2c43?ixlib=rb-4.0.3&auto=format&fit=crop&w=400" alt="Nhãn" class="w-full h-48 object-cover rounded-xl mb-4">
+          <h3 class="text-2xl font-bold text-orange-800">Nhãn (Longan)</h3>
+          <p class="mt-2">Thời điểm thu hoạch: Tháng 7-8</p>
+          <p class="text-red-700 font-medium">Rủi ro hiện tại: Rụng quả do mưa lớn</p>
+          <p class="text-sm mt-3"><strong>Gợi ý:</strong> Dùng túi nilon bọc chùm, thoát nước vườn nhanh.</p>
+        </div>
+
+        <div class="bg-gradient-to-br from-red-100 to-pink-100 rounded-2xl p-6 shadow-lg">
+          <img src="https://images.unsplash.com/photo-1621259182972-4d9d9f60d3b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400" alt="Vải" class="w-full h-48 object-cover rounded-xl mb-4">
+          <h3 class="text-2xl font-bold text-red-800">Vải Thiều</h3>
+          <p>Thu hoạch: Tháng 6</p>
+          <p class="text-orange-700 font-medium">Cảnh báo nấm bệnh cao do ẩm</p>
+          <p class="text-sm mt-3"><strong>Gợi ý:</strong> Phun Ridomil + Antracol định kỳ.</p>
+        </div>
+
+        <div class="bg-gradient-to-br from-pink-100 to-red-100 rounded-2xl p-6 shadow-lg">
+          <img src="https://images.unsplash.com/photo-1561642770-7f5e8d0a8b3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400" alt="Thanh Long" class="w-full h-48 object-cover rounded-xl mb-4">
+          <h3 class="text-2xl font-bold text-pink-800">Thanh Long Ruột Đỏ</h3>
+          <p>Diện tích lớn nhất khu vực</p>
+          <p class="text-red-700 font-medium">Nguy cơ úng rễ cực cao</p>
+          <p class="text-sm mt-3"><strong>Gợi ý:</strong> Đào rãnh thoát nước sâu ≥40cm, không tưới thêm.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lịch sử & Biểu đồ -->
+    <section id="history" class="bg-white rounded-2xl shadow-xl p-8">
+      <h2 class="text-3xl font-bold text-primary mb-6 text-center">Biểu Đồ Lượng Mưa & Nhiệt Độ (11/2025)</h2>
+      <canvas id="weatherChart" class="max-w-5xl mx-auto"></canvas>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-primary text-white py-10 mt-16">
+    <div class="container mx-auto px-4 text-center">
+      <p class="text-2xl font-bold mb-3">AgriWeather Tam Hưng</p>
+      <p>Hỗ trợ nông dân 24/7 • Dữ liệu từ OpenWeatherMap & Trung tâm Khí tượng Thủy văn</p>
+      <p class="mt-4">© 2025 - Phát triển cho bà con Tam Hưng</p>
+    </div>
+  </footer>
+
+  <!-- Chart.js Script -->
+  <script>
+    const ctx = document.getElementById('weatherChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['01/11','05/11','10/11','15/11','20/11','23/11'],
+        datasets: [
+          {
+            label: 'Nhiệt độ (°C)',
+            data: [26, 25, 23, 21, 20, 20],
+            borderColor: '#f59e0b',
+            backgroundColor: 'rgba(251, 146, 60, 0.2)',
+            tension: 0.4,
+            fill: true
+          },
+          {
+            label: 'Lượng mưa (mm)',
+            data: [0, 8, 15, 35, 28, 25],
+            borderColor: '#3b82f6',
+            backgroundColor: 'rgba(59, 130, 246, 0.3)',
+            tension: 0.4,
+            yAxisID: 'y1'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { position: 'top' } },
+        scales: {
+          y: { beginAtZero: true, title: { display: true, text: 'Nhiệt độ (°C)' } },
+          y1: { position: 'right', beginAtZero: true, title: { display: true, text: 'Mưa (mm)' }, grid: { drawOnChartArea: false } }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
